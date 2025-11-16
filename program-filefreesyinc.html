@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>دليل إعداد المزامنة التلقائية FreeFileSync</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body dir="rtl">
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">أشرح لك</a>
+      <nav class="main-nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="contact.html">اتصل بنا</a>
+      </nav>
+      <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="قائمة">☰</button>
+    </div>
+  </header>
+
+  <main class="container content">
+    <section class="hero card">
+      <h1>دليل إعداد المزامنة التلقائية باستخدام <span class="accent">FreeFileSync</span> و <span class="accent">RealTimeSync</span></h1>
+      <p class="lead">تعلم كيف تجهز مزامنة تلقائية احترافية بين مجلدين على نظام Windows خطوة بخطوة.</p>
+      <div class="hero-cta">
+        <a href="#requirements" class="btn">ابدأ هنا</a>
+        <a href="contact.html" class="btn btn-outline">تواصل معي</a>
+      </div>
+    </section>
+
+    <section id="requirements" class="card">
+      <h2>🔧 المتطلبات الأساسية</h2>
+      <ul class="checklist">
+        <li>تثبيت برنامج FreeFileSync (يحتوي RealTimeSync)</li>
+        <li>وجود مجلد مصدر ومجلد وجهة على جهازك</li>
+        <li>أذونات كتابة على مجلد الإصدارات (Versioning)</li>
+      </ul>
+      <div class="placeholder-img">
+        <img src="img/freefilesync-ui.png" alt="FreeFileSync UI (Placeholder)" /> 
+        <p class="caption">واجهة FreeFileSync — استبدل بالصورة الحقيقية.</p>
+      </div>
+    </section>
+
+    <section id="part1" class="card">
+      <h2>الجزء الأول — إنشاء مهمة المزامنة في FreeFileSync</h2>
+
+      <ol class="steps">
+        <li>
+          <h3>فتح البرنامج وإضافة المجلدين</h3>
+          <p>في العمود الأيسر اختر مجلد المصدر، وفي العمود الأيمن اختر مجلد الوجهة (مثال: <code>D:\NewSync1</code> و <code>D:\NewSync2</code>).</p>
+        </li>
+
+        <li>
+          <h3>اختيار نوع المزامنة</h3>
+          <p>من الأعلى اختر <strong>Update</strong> ليتم نقل الملفات الجديدة والمعدّلة من المصدر إلى الوجهة فقط.</p>
+        </li>
+
+        <li>
+          <h3>تفعيل Versioning للتعامل مع الحذف</h3>
+          <p>من <em>إعدادات المزامنة → التعامل مع الحذف</em> اختر نقل إلى مجلد الإصدارات وحدد مسارًا مثل <code>D:\سلة المهملات FreeFileSync\</code>.</p>
+        </li>
+
+        <li>
+          <h3>حفظ الإعداد كدفعة</h3>
+          <p>ملف → حفظ كدفعة (Save as Batch Job) — مثلاً <code>D:\BatchRun2.ffs_batch</code> — فعّل إخفاء الحوار وإغلاق البرنامج بعد التنفيذ.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="part2" class="card">
+      <h2>الجزء الثاني — إعداد RealTimeSync للمراقبة</h2>
+      <p>RealTimeSync يقوم بمراقبة مجلد المصدر وتشغيل ملف الدفعة عند تغيّر الملفات.</p>
+
+      <pre class="code">
+" C:\Program Files\FreeFileSync\FreeFileSync.exe" "D:\BatchRun2.ffs_batch"
+      </pre>
+
+      <p>ضع Delay = <strong>10</strong> ثوانٍ (أو قيمة مناسبة) ثم حفظ الملف باسم <code>D:\BatchRun2.ffs_real</code>.</p>
+
+      <div class="placeholder-img small">
+        <img src="img/realtimesync-settings.png" alt="RealTimeSync settings (Placeholder)" />
+        <p class="caption">إعدادات RealTimeSync — استبدل بالصورة الحقيقية.</p>
+      </div>
+    </section>
+
+    <section id="part3" class="card">
+      <h2>الجزء الثالث — تشغيل المزامنة مع بدء النظام</h2>
+      <ol>
+        <li>افتح مجلد التشغيل: <code>Win + R</code> ثم اكتب <code>shell:startup</code>.</li>
+        <li>أنشئ اختصارًا إلى:  
+          <code>"C:\Program Files\FreeFileSync\RealTimeSync.exe" "D:\BatchRun2.ffs_real"</code>
+        </li>
+        <li>أعد تشغيل الجهاز للتحقق من عمل RealTimeSync في الخلفية.</li>
+      </ol>
+    </section>
+
+    <section id="part4" class="card">
+      <h2>الجزء الرابع — تشغيل صامت (بدون نافذة)</h2>
+      <p>افتح <code>D:\BatchRun2.ffs_real</code> وأضف داخل ملف XML السطر التالي قبل <code>&lt;/RealTimeSync&gt;</code>:</p>
+      <pre class="code">
+&lt;StartHidden&gt;true&lt;/StartHidden&gt;
+      </pre>
+      <p>الحفظ سيجعل RealTimeSync يعمل في الخلفية بدون نافذة بارزة.</p>
+    </section>
+
+    <section id="tips" class="card">
+      <h2>نصائح أمان وتحسين أداء</h2>
+      <ul>
+        <li>فعِّل Versioning لحماية الملفات من الحذف بالخطأ.</li>
+        <li>نشط Verify copied files عند النسخ الهام لضمان التكامل.</li>
+        <li>لا تفعّل Use database إلا للحالات الكبيرة أو الشبكية.</li>
+        <li>نظّم مجلد الإصدارات دوريًا أو اضغطه لتوفير المساحة.</li>
+      </ul>
+    </section>
+
+    <section id="conclusion" class="card">
+      <h2>الخلاصة</h2>
+      <p>بعد تنفيذ الخطوات أعلاه، ستعمل المزامنة تلقائيًا عند أي تغيير في مجلد المصدر، مع حفظ نسخ آمنة من الإصدارات القديمة. الموقع يعمل بكفاءة وهو جاهز للرفع.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> — دليلك لعمليات المزامنة. تم تصميم الموقع باستخدام HTML, CSS, JavaScript فقط.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
